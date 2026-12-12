@@ -43,6 +43,21 @@ Abre o Chrome visível (`headless => false`), digita texto letra por letra em um
 php -d extension=sockets examples/interactive-visible.php
 ```
 
+### 4. Monitor de previsão do tempo com Dashboard e Relatório PDF (`examples/weather-monitor.php`)
+
+Consulta a previsão do tempo em tempo real (Open-Meteo), salva o histórico em JSON, gera um **dashboard HTML** com gráfico SVG das próximas 12h e auto-refresh, e usa o `chrome-php/chrome` para exportar `output/weather/dashboard.png` e `output/weather/relatorio-tempo.pdf` em loop de **2 em 2 minutos**.
+
+```powershell
+# Loop contínuo de 2 em 2 minutos (padrão: São Paulo)
+php -d extension=sockets examples/weather-monitor.php
+
+# Escolhendo a cidade e o intervalo (em segundos)
+php -d extension=sockets examples/weather-monitor.php --city="Rio de Janeiro" --interval=120
+
+# Executar apenas 1 ciclo (ideal para teste ou Agendador de Tarefas)
+php -d extension=sockets examples/weather-monitor.php --city="Curitiba" --once
+```
+
 ## Variável de ambiente opcional
 
 Caso o executável do Chrome não seja encontrado automaticamente, defina `CHROME_PATH`:
