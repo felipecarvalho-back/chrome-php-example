@@ -1,0 +1,14 @@
+{
+    "name": "felipe/chrome-php-example",
+    "description": "Exemplo de uso da biblioteca chrome-php/chrome",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Felipe",
+            "email": "felipedev.co@gmail.com"
+        }
+    ],
+    "require": {
+        "chrome-php/chrome": "^1.17"
+    }
+}
